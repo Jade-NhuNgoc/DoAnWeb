@@ -1,0 +1,63 @@
+﻿@model List<DoAnWeb.Models.Truyen>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+<style>
+    /* Ảnh card đều nhau */
+    .card-img-top {
+        height: 250px;
+        object-fit: cover;
+    }
+
+    /* Thân card dùng flex column để đẩy nút xuống cuối */
+    .card .card-body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Giữ tiêu đề cao tối thiểu 2 dòng để cân bằng */
+    .card-title {
+        /* giới hạn dòng (2 dòng) */
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 3.2rem; /* điều chỉnh theo font-size */
+    }
+
+    /* Nút luôn nằm dưới cùng của card-body */
+    .card .btn {
+        margin-top: auto;
+    }
+</style>
+@{
+    var dsTheLoai = ViewBag.TheLoai as List<DoAnWeb.Models.TheLoai>;
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">📚 Danh sách truyện</h2>
+
+    <div class="row">
+        @foreach (var truyen in Model)
+        {
+            var tl = dsTheLoai.FirstOrDefault(t => t.MaTL == truyen.MaTL);
+
+            <div class="col-md-3 mb-4">
+                <div class="card shadow-sm h-100">
+                    <img src="@Url.Content(truyen.imgUrl)" class="card-img-top" alt="@truyen.TenTruyen" style="height: 250px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">@truyen.TenTruyen</h5>
+                        <p class="card-text">
+                            <strong>Thể loại:</strong> @(tl != null ? tl.TenTL : "Không có") <br />
+                            <strong>Giá bán:</strong> @string.Format("{0:N0} đ", truyen.GiaBan)<br />
+                            <strong>Tồn kho:</strong> @truyen.SoLuongTon
+                        </p>
+                        <a href="#" class="btn btn-primary w-100">Xem chi tiết</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

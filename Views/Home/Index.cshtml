@@ -1,0 +1,63 @@
+﻿
+@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+<section class="mb-4">
+    <h2>Chào mừng đến với SáchWuy.vn 📚</h2>
+    <p>
+        Chúng tôi cung cấp đa dạng các thể loại truyện tranh như Manga, Manhwa, Manhua, Comics và Webtoon.
+        Hãy cùng khám phá thế giới sách đầy màu sắc ngay hôm nay!
+    </p>
+</section>
+
+@{
+    var truyenNoiBat = ViewBag.TruyenNoiBat as List<DoAnWeb.Models.Truyen>;
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>🔥 Truyện nổi bật</h3>
+        <a href="@Url.Action("Index", "TheLoai")" class="text-decoration-none text-primary">
+            Xem tất cả →
+        </a>
+    </div>
+
+    <div class="position-relative">
+        <!-- Nút trái -->
+        <button class="btn btn-outline-secondary position-absolute top-50 start-0 translate-middle-y" id="btnPrev">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <!-- Danh sách truyện ngang -->
+        <div class="d-flex overflow-auto" id="truyenSlider" style="scroll-behavior: smooth; gap: 20px;">
+            @foreach (var t in truyenNoiBat)
+            {
+                <div class="card shadow-sm" style="min-width: 200px; max-width: 200px;">
+                    <img src="@Url.Content(t.imgUrl)" class="card-img-top" alt="@t.TenTruyen" style="height:250px; object-fit:cover;">
+                    <div class="card-body text-center">
+                        <h6 class="card-title text-truncate">@t.TenTruyen</h6>
+                        <p class="mb-1 text-danger">@string.Format("{0:N0} đ", t.GiaBan)</p>
+                        <a href="@Url.Action("Index","TheLoai")" class="btn btn-sm btn-outline-primary">Xem chi tiết</a>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Nút phải -->
+        <button class="btn btn-outline-secondary position-absolute top-50 end-0 translate-middle-y" id="btnNext">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+    </div>
+</div>
+
+<!-- Bootstrap icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+<script>
+    // Scroll ngang khi nhấn nút
+    const slider = document.getElementById("truyenSlider");
+    document.getElementById("btnNext").onclick = () => slider.scrollLeft += 300;
+    document.getElementById("btnPrev").onclick = () => slider.scrollLeft -= 300;
+</script>
